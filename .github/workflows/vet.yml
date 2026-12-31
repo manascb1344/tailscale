@@ -20,7 +20,10 @@ on:
 
 jobs:
   vet:
-    runs-on: [ self-hosted, linux ]
+    runs-on: instabox-medium
+    concurrency:
+      group: instabox-runner-${{ github.repository }}
+      cancel-in-progress: false
     timeout-minutes: 5
 
     steps:
