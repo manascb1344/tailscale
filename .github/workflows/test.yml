@@ -258,6 +258,12 @@ jobs:
         key: ${{ needs.gomod-cache.outputs.cache-key }}
         enableCrossOsArchive: true
 
+    - name: Install qemu-user
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get -y update
+        sudo apt-get -y install qemu-user
+
     - name: Set up cigocacher
       id: cigocacher-setup
       uses: ./src/.github/actions/go-cache
